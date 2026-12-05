@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PeekLab: what checking an A/B test every day does to it</title>
+<meta name="description" content="Simulated A/B tests show how often checking daily and stopping at p < 0.05 declares a winner when nothing changed, and how other stopping rules compare.">
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="tag">PEEKLAB</p>
+  <h1>What happens if you check an A/B test every day?</h1>
+  <p class="sub">Thousands of simulated tests. Four stopping rules. Because the truth is set in advance, you can see how often each rule declares a winner when nothing changed.</p>
+</div></header>
+<main class="wrap">
+  <section class="panel">
+    <p class="lbl">True effect of B over A</p><div class="chips" id="lifts"></div><p class="muted" id="ldesc"></p>
+    <label class="sl">Visitors per arm per day <b id="dv">200</b><input id="daily" type="range" min="50" max="1000" step="50" value="200"></label>
+    <div class="row"><span class="seed">sample <b id="sd">1</b></span><button class="btn" id="ns">New sample</button></div>
+  </section>
+  <section class="stats" id="stats" aria-live="polite"></section>
+  <section class="panel"><h2>Twelve experiments, day by day</h2>
+    <p class="muted">Each line is one test's z-score as data comes in. A line that crosses a dashed boundary would have been called a winner by that rule.</p>
+    <div id="chart" class="chart"></div><div id="legend" class="legend"></div></section>
+  <section class="panel"><h2>Results for this setting</h2><p class="muted" id="rnote"></p><div id="scores" class="tblw"></div></section>
+  <section class="panel"><h2>Benchmark (generated data)</h2><div id="bench"><p class="muted">Loading...</p></div></section>
+  <section class="panel"><h2>Check a result you already have</h2>
+    <p class="muted">Enter visitors and conversions for A and B. This is a single fixed-horizon test, so only trust it if you decided the sample size before you started.</p>
+    <div class="grid2"><label>A visitors<input id="an" inputmode="numeric" placeholder="5000"></label><label>A conversions<input id="ac" inputmode="numeric" placeholder="500"></label>
+    <label>B visitors<input id="bn" inputmode="numeric" placeholder="5000"></label><label>B conversions<input id="bc" inputmode="numeric" placeholder="560"></label></div>
+    <div class="row"><button class="btn pri" id="ck">Run the test</button><button class="btn" id="ce">Fill example</button></div>
+    <div id="co"></div>
+    <p class="lbl" style="margin-top:16px">How many visitors per arm would I need?</p>
+    <div class="grid2"><label>Base rate (0.10 = 10%)<input id="sb" inputmode="decimal" value="0.10"></label><label>Relative lift to detect (0.10 = 10%)<input id="sl" inputmode="decimal" value="0.10"></label></div>
+    <div class="row"><button class="btn" id="ss">Calculate</button></div><div id="so"></div>
+  </section>
+  <section class="panel notes"><h2>Read this before trusting a number</h2><ul>
+    <li>The tests are simulated with a fixed 10% base rate and equal arms. Real traffic has weekday effects, repeat visitors and drift that are not modelled here.</li>
+    <li>"Declared significant" with no true effect is the false-positive rate. With a true effect it is closer to power, and a tiny share can be in the wrong direction.</li>
+    <li>The O'Brien-Fleming-style rule uses a constant found by simulating no-effect tests, so it lands near 5% in this setup. It is not a full group-sequential design with proper alpha spending.</li>
+    <li>Stopping early also exaggerates the size of the effect you report. This page does not estimate that.</li>
+    <li>The sample-size formula is the usual normal approximation for two proportions (95% confidence, 80% power).</li>
+  </ul></section>
+</main>
+<footer class="wrap foot"><p>A project by Sandeep Sagar &middot; <a href="https://github.com/sandeep-136/peeklab" target="_blank" rel="noopener">source</a> &middot; free hosting, the first load after idle can take up to a minute</p></footer>
+<script src="/static/app.js"></script>
+</body></html>
