@@ -1,14 +1,14 @@
-# PeekLab
+# Sequential
 
-What happens to an A/B test if you check it every day and stop the first time p drops below 0.05? PeekLab simulates thousands of tests where the truth is set in advance, so the answer can be counted instead of argued.
+What happens to an A/B test if you check it every day and stop the first time p drops below 0.05? Sequential simulates thousands of tests where the truth is set in advance, so the answer can be counted instead of argued.
 
 Live demo: https://peeklab.onrender.com (free hosting: the first load after idle can take up to a minute)
 
 A project by Sandeep Sagar
 
 <p>
-  <img src="docs/mobile-chart.png" alt="PeekLab on a phone: simulated z-score paths with three stopping boundaries" width="300">
-  <img src="docs/mobile-check.png" alt="PeekLab benchmark and the check-your-own-result box" width="300">
+  <img src="docs/mobile-chart.png" alt="Sequential on a phone: simulated z-score paths with three stopping boundaries" width="300">
+  <img src="docs/mobile-check.png" alt="Sequential benchmark and the check-your-own-result box" width="300">
 </p>
 
 ## What it does

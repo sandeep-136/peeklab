@@ -12,7 +12,7 @@ from . import evaluate, sim, stats
 BASE = os.path.dirname(os.path.abspath(__file__))
 COMMIT = (os.environ.get("RENDER_GIT_COMMIT") or "dev")[:7]
 
-app = FastAPI(title="PeekLab", docs_url=None, redoc_url=None)
+app = FastAPI(title="Sequential", docs_url=None, redoc_url=None)
 
 
 class CheckIn(BaseModel):
